@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cajeta Hacienda Real | La mejor cajeta artesanal de México</title>
+    <style>
+        :root {
+            --primary: #D4A76A; /* Dorado cálido mejorado */
+            --secondary: #8B5A2B; /* Café más vibrante */
+            --accent: #E8C39E; /* Dorado claro para acentos */
+            --light: #F5E6D0; /* Fondo crema suave */
+            --dark: #5D4037; /* Café oscuro para texto */
+            --white: #FFFFFF; /* Blanco puro */
+            --text: #4E342E; /* Color de texto principal */
+            --card-bg: #FFFFFF; /* Fondo blanco para tarjetas */
+            --section-bg: #FFF9F0; /* Fondo crema muy claro */
+            --footer-bg: #D4A76A; /* Café intenso para footer */
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(30deg); }
+            100% { transform: translateX(100%) rotate(30deg); }
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Premium */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+            border-bottom: 2px solid var(--secondary);
+            transition: all 0.3s ease;
+        }
+        
+        header.sticky {
+            background-color: rgba(212, 167, 106, 0.95);
+            padding: 15px 0;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.15);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        .logo img {
+            height: 45px;
+            margin-right: 12px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+            transition: transform 0.3s ease;
+        }
+        
+        .logo:hover img {
+            transform: rotate(-5deg);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+            position: relative;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+            font-size: 16px;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s;
+            border-radius: 3px;
+        }
+        
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+        
+        .language-buttons {
+            display: flex;
+            margin-left: 25px;
+            border-left: 1px solid rgba(255,255,255,0.3);
+            padding-left: 15px;
+        }
+        
+        .language-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin-left: 5px;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        
+        .language-btn:hover, .language-btn.active {
+            background-color: var(--secondary);
+            box-shadow: 0 2px 10px rgba(139, 90, 43, 0.4);
+        }
+        
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            color: white;
+            font-size: 28px;
+            transition: transform 0.3s;
+        }
+        
+        .menu-toggle:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Hero Section Premium */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                        url('img/cajetadefondo.jpg') no-repeat center center/cover;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+        
+        .hero:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to top, var(--light), transparent);
+            z-index: 1;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            text-shadow: 0 3px 15px rgba(0,0,0,0.4);
+            line-height: 1.2;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 35px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            font-weight: 300;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #D4A76A 0%, #F5D7A1 50%, #8B5A2B 100%);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(139, 90, 43, 0.4);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(139, 90, 43, 0.5);
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn:after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                transparent,
+                transparent,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent,
+                transparent,
+                transparent
+            );
+            transform: rotate(30deg);
+            animation: shine 3s infinite;
+        }
+        
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .preloader svg {
+            width: 100px;
+            height: 100px;
+            animation: rotate 2s linear infinite;
+        }
+        
+        /* Products Section Premium */
+        .products {
+            padding: 100px 0;
+            background-color: var(--section-bg);
+            position: relative;
+        }
+        
+        .products:before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--section-bg));
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--secondary);
+            position: relative;
+            display: inline-block;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(to right, transparent, var(--primary), transparent);
+            bottom: -15px;
+            left: 20%;
+            border-radius: 4px;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: fadeIn 0.6s ease-out;
+            position: relative;
+            border: 1px solid rgba(212, 167, 106, 0.2);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .product-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 167, 106, 0.05), rgba(139, 90, 43, 0.05));
+            z-index: 0;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-15px) rotateY(5deg);
+            box-shadow: 0 25px 60px rgba(139, 90, 43, 0.3);
+        }
+        
+        .product-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--secondary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+        
+        .product-info {
+            padding: 25px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .product-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: var(--secondary);
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .product-info p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .product-price span {
+            font-size: 1rem;
+            color: #888;
+            margin-left: 5px;
+            font-weight: 400;
+        }
+        
+        .add-to-cart {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(212, 167, 106, 0.4);
+        }
+        
+        .add-to-cart:hover {
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            box-shadow: 0 6px 20px rgba(139, 90, 43, 0.5);
+        }
+        
+        .add-to-cart i {
+            font-size: 18px;
+        }
+        
+        .product-hover-effect {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at var(--x) var(--y), rgba(255,255,255,0.3), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        
+        .product-card:hover .product-hover-effect {
+            opacity: 0.5;
+        }
+        
+        /* Production Section Premium */
+        .production {
+            padding: 100px 0;
+            background-color: var(--light);
+            position: relative;
+        }
+        
+        .production:before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--light));
+        }
+        
+        .production-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            position: relative;
+        }
+        
+        .production-step {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(212, 167, 106, 0.2);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .production-step:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+        
+        .production-step:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(139, 90, 43, 0.1);
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            flex-shrink: 0;
+            box-shadow: 0 5px 20px rgba(212, 167, 106, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .step-number:before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px dashed var(--primary);
+            animation: rotate 20s linear infinite;
+            z-index: -1;
+            opacity: 0.7;
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        .step-content h3 {
+            font-size: 1.6rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .step-content p {
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        /* Wholesale Section Premium */
+        .wholesale {
+            padding: 100px 0;
+            background: linear-gradient(to bottom, var(--section-bg), var(--light));
+            position: relative;
+        }
+        
+        .wholesale-container {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .wholesale-image {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 10px solid var(--card-bg);
+            position: relative;
+        }
+        
+        .wholesale-image:before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 2px dashed var(--primary);
+            border-radius: 15px;
+            animation: pulse 3s infinite;
+            pointer-events: none;
+        }
+        
+        .wholesale-image:hover {
+            transform: perspective(1000px) rotateY(10deg);
+            box-shadow: 0 25px 60px rgba(139, 90, 43, 0.2);
+        }
+        
+        .wholesale-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+        
+        .wholesale-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .wholesale-content {
+            flex: 1;
+        }
+        
+        .wholesale-content h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 25px;
+            font-weight: 700;
+            line-height: 1.3;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .wholesale-content p {
+            margin-bottom: 25px;
+            color: var(--text);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(to right, var(--secondary), var(--dark));
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(139, 90, 43, 0.4);
+            font-size: 16px;
+        }
+        
+        .download-btn:hover {
+            background: linear-gradient(to right, var(--dark), var(--secondary));
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(139, 90, 43, 0.5);
+        }
+        
+        .download-btn i {
+            font-size: 18px;
+        }
+        
+        /* Moments Section Premium */
+        .moments {
+            padding: 100px 0;
+            background-color: var(--section-bg);
+            position: relative;
+        }
+        
+        .moments:before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--section-bg));
+        }
+        
+        .moments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .moment-card {
+            text-align: center;
+            padding: 30px;
+            border-radius: 20px;
+            transition: all 0.5s ease;
+            background-color: var(--card-bg);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(212, 167, 106, 0.2);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .moment-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+        
+        .moment-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(139, 90, 43, 0.1);
+        }
+        
+        .moment-card img {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            transition: all 0.5s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .moment-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .moment-card h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .moment-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        /* About Section Premium */
+        .about {
+            padding: 100px 0;
+            background-color: var(--light);
+            position: relative;
+        }
+        
+        .about:before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--light));
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 10px solid var(--card-bg);
+            position: relative;
+        }
+        
+        .about-image:before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            right: -15px;
+            bottom: -15px;
+            border: 2px dashed var(--primary);
+            border-radius: 25px;
+            animation: pulse 3s infinite;
+            pointer-events: none;
+        }
+        
+        .about-image:hover {
+            transform: perspective(1000px) rotateX(5deg);
+            box-shadow: 0 25px 60px rgba(139, 90, 43, 0.2);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h2 {
+            font-size: 2.8rem;
+            color: var(--secondary);
+            margin-bottom: 25px;
+            font-weight: 700;
+            line-height: 1.3;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .about-text p {
+            margin-bottom: 25px;
+            color: var(--text);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-top: 30px;
+        }
+        
+        /* Reviews Section Premium */
+        .reviews {
+            padding: 100px 0;
+            background-color: var(--section-bg);
+            position: relative;
+        }
+        
+        .reviews:before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--section-bg));
+        }
+        
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .review-card {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            transition: all 0.5s ease;
+            position: relative;
+            border: 1px solid rgba(212, 167, 106, 0.2);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .review-card:before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 5rem;
+            color: rgba(212, 167, 106, 0.1);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        
+        .review-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(139, 90, 43, 0.1);
+        }
+        
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .review-header img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 20px;
+            border: 3px solid var(--primary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .review-header h3 {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .stars {
+            color: var(--primary);
+            margin-left: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .review-card p {
+            color: #666;
+            font-style: italic;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Contact Section Premium */
+        .contact {
+            padding: 100px 0;
+            background-color: var(--light);
+            position: relative;
+        }
+        
+        .contact:before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--light));
+        }
+        
+        .contact-container {
+            display: flex;
+            gap: 60px;
+        }
+        
+        .contact-info {
+            flex: 1;
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            position: relative;
+            border: 1px solid rgba(212, 167, 106, 0.2);
+        }
+        
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: var(--secondary);
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .contact-info p {
+            margin-bottom: 20px;
+            color: var(--text);
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            line-height: 1.8;
+        }
+        
+        .contact-info i {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+        
+       .social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    color: white;
+    font-size: 20px;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.social-links a:before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        to bottom right,
+        transparent,
+        transparent,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent,
+        transparent,
+        transparent
+    );
+    transform: rotate(30deg);
+    animation: shine 3s infinite;
+}
+
+.social-links a:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.facebook {
+    background-color: #3b5998;
+}
+
+.instagram {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+}
+
+.whatsapp {
+    background-color: #25D366;
+}
+        
+        .contact-form {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .contact-form h3 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: var(--secondary);
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background-color: white;
+            color: var(--text);
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(212, 167, 106, 0.2);
+        }
+        
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        /* Modal Premium */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.95);
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            display: block;
+            margin: auto;
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+            top: 50%;
+            transform: translateY(-50%);
+            border-radius: 15px;
+            box-shadow: 0 0 40px rgba(139, 90, 43, 0.5);
+            border: 5px solid var(--card-bg);
+        }
+    
+        .close {
+            position: absolute;
+            top: 30px;
+            right: 50px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        
+        .close:hover {
+            color: var(--primary);
+            transform: scale(1.2);
+        }
+        
+        /* Footer Premium */
+        footer {
+            background-color: var(--footer-bg);
+            color: white;
+            padding: 70px 0 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        footer:before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--footer-bg));
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 30px;
+           
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-logo img {
+            height: 40px;
+            margin-right: 15px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+            font-weight: 500;
+        }
+        
+        .footer-links a:after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    background: #4E342E; /* Color naranja específico */
+    bottom: 0;
+    left: 0;
+    transition: width 0.3s;
+}
+        .footer-links a:hover {
+            color: #4E342E
+        }
+        
+        .footer-links a:hover:after {
+            width: 100%;
+        }
+        
+        .copyright {
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+            margin-top: 20px;
+        }
+        
+        .footer-decoration {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+        
+        /* Social Float Premium */
+        .social-float {
+            position: fixed;
+            right: 30px;
+            bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 100;
+        }
+        
+        .social-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-btn:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                transparent,
+                transparent,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent,
+                transparent,
+                transparent
+            );
+            transform: rotate(30deg);
+            animation: shine 3s infinite;
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+        
+        .facebook {
+            background-color: #3b5998;
+        }
+        
+        .instagram {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+        
+        .whatsapp {
+            background-color: #25D366;
+        }
+        
+        /* Decorations */
+        .decoration {
+            position: absolute;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .decoration-1 {
+            top: 20%;
+            left: 5%;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, var(--primary), transparent 70%);
+            opacity: 0.1;
+            animation: float 6s infinite ease-in-out;
+        }
+        
+        .decoration-2 {
+            bottom: 30%;
+            right: 5%;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, var(--secondary), transparent 70%);
+            opacity: 0.1;
+            animation: float 8s infinite ease-in-out reverse;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .about-content,
+            .contact-container,
+            .wholesale-container {
+                gap: 40px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-container,
+            .wholesale-container {
+                flex-direction: column;
+            }
+            
+            .about-image,
+            .wholesale-image {
+                margin-bottom: 40px;
+                width: 100%;
+            }
+            
+            .production-step {
+                flex-direction: column;
+                text-align: center;
+                gap: 25px;
+            }
+            
+            .step-number {
+                margin-bottom: 20px;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: rgba(212, 167, 106, 0.98);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.5s ease;
+                z-index: 999;
+            }
+            
+            nav ul.active {
+                left: 0;
+            }
+            
+            nav ul li {
+                margin: 20px 0;
+            }
+            
+            .menu-toggle {
+                display: block;
+                z-index: 1000;
+            }
+            
+            .language-buttons {
+                margin-left: 0;
+                padding-left: 0;
+                border-left: none;
+                justify-content: center;
+                width: 100%;
+                margin-top: 20px;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .moments-grid,
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-float {
+                right: 20px;
+                bottom: 20px;
+            }
+            
+            .social-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .product-card,
+            .moment-card,
+            .review-card {
+                padding: 25px;
+            }
+            
+            .step-number {
+                width: 60px;
+                height: 60px;
+                font-size: 1.8rem;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn,
+            .download-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Dancing+Script:wght@700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#D4A76A" d="M50,15a35,35 0 1,0 0,70a35,35 0 1,0 0,-70" transform="rotate(0,50,50)">
+                <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="2s" repeatCount="indefinite"/>
+            </path>
+        </svg>
+    </div>
+
+    <!-- Decorations -->
+    <div class="decoration decoration-1"></div>
+    <div class="decoration decoration-2"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="img/haciendareallogo.jpg.png">
+                <span data-i18n="companyName">Cajeta Hacienda Real</span>
+            </div>
+            <nav>
+                <div class="menu-toggle">☰</div>
+                <ul>
+                    <li><a href="#home" data-i18n="nav.home">Home</a></li>
+                    <li><a href="#products" data-i18n="nav.products">Products</a></li>
+                    <li><a href="#production" data-i18n="nav.production">Production</a></li>
+                    <li><a href="#about" data-i18n="nav.about">About Us</a></li>
+                    <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+                    <li>
+                        <div class="language-buttons">
+                            <button class="language-btn active" onclick="changeLanguage('es')">ES</button>
+                            <button class="language-btn" onclick="changeLanguage('en')">EN</button>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 data-i18n="hero.title">The Finest Handmade Cajeta</h1>
+            <p data-i18n="hero.subtitle">Crafted with traditional recipes passed down through generations. Experience the authentic taste of Mexico's sweet tradition.</p>
+            <a href="#products" class="btn" data-i18n="hero.button">View Products <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="products.title">Our Premium Products</h2>
+            </div>
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="img/Cajeta hacienda real frasco.jpg" alt="Jars of traditional caramel in various sizes with artisanal labels on wooden table" />
+                        <div class="product-badge" data-i18n="products.badge">Best Seller</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 data-i18n="products.1.name">Traditional Cajeta</h3>
+                        <p data-i18n="products.1.description">Made with cow's milk, sugar, and vanilla. A classic flavor that never goes out of style.</p>
+                      
+                       
+                    </div>
+                    <div class="product-hover-effect"></div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="img/Cajeta hacienda real frasco.jpg" alt="Spiked caramel with brandy bottle beside it, gourmet presentation on white cloth" />
+                        <div class="product-badge" data-i18n="products.badge">New</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 data-i18n="products.2.name">Spiked Cajeta</h3>
+                        <p data-i18n="products.2.description">Our traditional cajeta with a touch of brandy for an exquisite and sophisticated flavor.</p>
+                        
+                       
+                        </button>
+                    </div>
+                    <div class="product-hover-effect"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Production Section -->
+    <section class="production" id="production">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="production.title">Our Artisanal Process</h2>
+            </div>
+            <div class="production-steps">
+                <!-- Step 1 -->
+                <div class="production-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3 data-i18n="production.1.title">Milk Selection</h3>
+                        <p data-i18n="production.1.description">We use exclusively fresh cow's milk of the highest quality, sourced from local dairies that share our commitment to excellence.</p>
+                    </div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="production-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3 data-i18n="production.2.title">Pasteurization</h3>
+                        <p data-i18n="production.2.description">The milk undergoes careful pasteurization to ensure its purity and safety while maintaining its nutritional properties intact.</p>
+                    </div>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="production-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3 data-i18n="production.3.title">Traditional Cooking</h3>
+                        <p data-i18n="production.3.description">We mix the milk with sugar and other natural ingredients, slowly cooking in large copper pots to achieve that characteristic flavor and texture.</p>
+                    </div>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="production-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3 data-i18n="production.4.title">Quality Control</h3>
+                        <p data-i18n="production.4.description">Every batch is tested for consistency, flavor, and texture to meet our high standards before packaging.</p>
+                    </div>
+                </div>
+                
+                <!-- Step 5 -->
+                <div class="production-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3 data-i18n="production.5.title">Artisanal Packaging</h3>
+                        <p data-i18n="production.5.description">Each jar is carefully filled and labeled by hand, maintaining the artisanal character of our product.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wholesale Section -->
+    <section class="wholesale" id="wholesale">
+        <div class="container">
+            <div class="wholesale-container">
+                <div class="wholesale-image">
+                    <img src="img/cajetamayoreo.jpg" alt="Store shelf with Hacienda Real products">
+                </div>
+                <div class="wholesale-content">
+                    <h2 data-i18n="wholesale.title">Bring Hacienda Real to Your Store</h2>
+                    <p data-i18n="wholesale.description">We're proud to partner with select retailers and distributors who value quality, authenticity, and heritage. Contact us for wholesale opportunities.</p>
+                    
+                    <div class="btn-group">
+                        <a href="#contact" class="btn" data-i18n="wholesale.contactBtn">Contact Us <i class="fas fa-envelope"></i></a>
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Caramel Moments Section -->
+    <section class="moments" id="moments">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="moments.title">Cajeta Moments</h2>
+            </div>
+            <div class="moments-grid">
+                <div class="moment-card">
+                    <img src="img/cajetahotckaes.jpg" alt="Breakfast with pancakes and caramel">
+                    <h3 data-i18n="moments.1.title">Delicious Breakfasts</h3>
+                    <p data-i18n="moments.1.description">Start your day with the sweet tradition of our caramel on pancakes, hotcakes or fruits</p>
+                </div>
+                <div class="moment-card">
+                    <img src="img/nieveconcajeta.jpg" alt="Dessert made with caramel">
+                    <h3 data-i18n="moments.2.title">Exquisite Desserts</h3>
+                    <p data-i18n="moments.2.description">Elevate your desserts with the unique flavor of our artisanal caramel</p>
+                </div>
+                <div class="moment-card">
+                    <img src="img/bolilloconcajeta.png" alt="Caramel as packaged gift">
+                    <h3 data-i18n="moments.3.title">Bolillo with cajeta</h3>
+                    <p data-i18n="moments.3.description">Enjoy a traditional bolillo with cajeta from San Juan de los Lagos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="img/lechedevaca.jpg" alt="Modern caramel production facility with advanced technology" />
+                </div>
+                <div class="about-text">
+                    <h2 data-i18n="about.title">Our Heritage</h2>
+                    <p data-i18n="about.1">At Hacienda Real, our family has passionately crafted traditional Mexican caramel for generations. Using time-honored techniques passed down through three generations, we create our rich, authentic caramel with cow's milk, free from preservatives, for a flavor that stays true to its roots.</p>
+                    <p data-i18n="about.2">What began as a small family recipe has grown into a beloved brand while maintaining the same artisanal quality and attention to detail that made our caramel special from the beginning.</p>
+                    <div class="signature" data-i18n="about.signature">The Hacienda Real Family</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="reviews.title">Customer Reviews</h2>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="img/persona1.jpg" alt="Satisfied customer">
+                        <div>
+                            <h3>Diego H.</h3>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                    <p data-i18n="reviews.1">"The best cajeta I have ever tasted, the flavor is simply exceptional. 100% recommended!"</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="img/persona2.jpg" alt="Satisfied customer">
+                        <div>
+                            <h3>Emily J.</h3>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                    <p data-i18n="reviews.2">"I love the creamy texture and perfect balance of sweetness. It's become a staple in my pantry."</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <img src="img/persona3.jpg" alt="Satisfied customer">
+                        <div>
+                            <h3>Alex M.</h3>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                    <p data-i18n="reviews.3">"The artisanal details make all the difference. I buy monthly for my grandchildren and they always ask for more."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3 data-i18n="contact.title">Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> <strong data-i18n="contact.addressLabel">Address:</strong> <span data-i18n="contact.address">USA y México</span></p>
+                    <p><i class="fas fa-phone"></i> <strong data-i18n="contact.phoneLabel">Phone:</strong> (461) 123 4567</p>
+                    <p><i class="fas fa-envelope"></i> <strong data-i18n="contact.emailLabel">Email:</strong> info@haciendarealcajeta.com</p>
+                    <p><i class="fas fa-clock"></i> <strong data-i18n="contact.hoursLabel">Horario:</strong> <span data-i18n="contact.hours">Monday to Saturday from 9:00 am to 7:00 pm </span></p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/yolanda.jimenez.773" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/zayrah7/?utm_source=ig_web_button_share_sheet" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/3951196902" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3 data-i18n="contact.formTitle">Send Us a Message</h3>
+                    <form action="https://formsubmit.co/tucorreo@example.com" method="POST">
+                        <!-- Campos ocultos para personalización -->
+                        <input type="hidden" name="_subject" value="Nuevo mensaje desde Hacienda Real">
+                        <input type="hidden" name="_next" value="https://tusitio.com/gracias.html">
+                        <input type="hidden" name="_template" value="table">
+                        
+                        <div class="form-group">
+                            <label for="name" data-i18n="contact.formName">Name:</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-i18n="contact.formEmail">Email:</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" data-i18n="contact.formPhone">Phone:</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-i18n="contact.formMessage">Message:</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn" data-i18n="contact.formButton">Send Message <i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <img src="img/haciendareallogo.jpg.png">
+                <span data-i18n="companyName">Cajeta Hacienda Real</span>
+            </div>
+            <div class="footer-links">
+                <a href="#home" data-i18n="footer.home">Home</a>
+                <a href="#products" data-i18n="footer.products">Products</a>
+                <a href="#production" data-i18n="footer.production">Production</a>
+                <a href="#about" data-i18n="footer.about">About Us</a>
+                <a href="#contact" data-i18n="footer.contact">Contact</a>
+                <a href="#" data-i18n="footer.terms">Terms & Conditions</a>
+                <a href="#" data-i18n="footer.privacy">Privacy Policy</a>
+            </div>
+            <div class="copyright" data-i18n="footer.copyright">
+                © 2025 Cajeta Hacienda Real. All rights reserved
+            </div>
+        </div>
+        <div class="footer-decoration"></div>
+    </footer>
+
+    <!-- Social Float -->
+    <div class="social-float">
+        <a href="https://www.facebook.com/yolanda.jimenez.773" class="social-btn facebook" aria-label="Facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://www.instagram.com/zayrah7/?utm_source=ig_web_button_share_sheet" class="social-btn instagram" aria-label="instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://wa.me/3951196902" class="social-btn whatsapp" aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Preloader
+        window.addEventListener('load', function() {
+            const preloader = document.querySelector('.preloader');
+            preloader.style.opacity = '0';
+            setTimeout(() => {
+                preloader.style.display = 'none';
+            }, 500);
+        });
+
+        // Mobile Menu Toggle
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('active');
+            this.textContent = this.textContent === '☰' ? '✕' : '☰';
+        });
+        
+        // Smooth Scrolling for Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu if open
+                if(document.querySelector('nav ul').classList.contains('active')) {
+                    document.querySelector('nav ul').classList.remove('active');
+                    document.querySelector('.menu-toggle').textContent = '☰';
+                }
+            });
+        });
+        
+        // Sticky Header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            header.classList.toggle('sticky', window.scrollY > 50);
+        });
+        
+        // Image Modal for product zoom
+        const modal = document.createElement('div');
+        modal.classList.add('modal');
+        modal.innerHTML = `
+            <span class="close">&times;</span>
+            <img class="modal-content" id="modal-img">
+        `;
+        document.body.appendChild(modal);
+        
+        document.querySelectorAll('.product-image img, .moment-card img').forEach(img => {
+            img.addEventListener('click', function() {
+                modal.style.display = 'block';
+                document.getElementById('modal-img').src = this.src;
+            });
+        });
+        
+        document.querySelector('.close').addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+        
+        // Add to Cart functionality
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const productName = this.parentElement.querySelector('h3').textContent;
+                const price = this.parentElement.querySelector('.product-price').textContent;
+                
+                // Animation effect
+                this.innerHTML = `<i class="fas fa-check"></i> ${document.documentElement.lang === 'es' ? 'Añadido' : 'Added!'}`;
+                setTimeout(() => {
+                    this.innerHTML = `<i class="fas fa-shopping-cart"></i> ${this.getAttribute('data-i18n') === 'products.addToCart' ? 
+                        (document.documentElement.lang === 'es' ? 'Añadir al carrito' : 'Add to Cart') : 'Add to Cart'}`;
+                }, 2000);
+            });
+        });
+        
+        // Light effect on product cards
+        document.querySelectorAll('.product-card').forEach(card => {
+            const effect = card.querySelector('.product-hover-effect');
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                effect.style.setProperty('--x', `${x}px`);
+                effect.style.setProperty('--y', `${y}px`);
+            });
+        });
+        
+        // Language System
+        const translations = {
+            es: {
+                // General
+                "companyName": "Cajeta Hacienda Real",
+                
+                // Navigation
+                "nav.home": "Inicio",
+                "nav.products": "Productos",
+                "nav.production": "Producción",
+                "nav.about": "Nosotros",
+                "nav.contact": "Contacto",
+                
+                // Hero
+                "hero.title": "La Mejor Cajeta Artesanal",
+                "hero.subtitle": "Elaborado con recetas tradicionales transmitidas por generaciones. Experimenta el auténtico sabor de la dulce tradición mexicana.",
+                "hero.button": "Ver Productos",
+                
+                // Products
+                "products.title": "Nuestros Productos Premium",
+                "products.addToCart": "Añadir al carrito",
+                "products.badge": "Más Vendido",
+                "products.price": "USD",
+                "products.1.name": "Cajeta Tradicional",
+                "products.1.description": "Elaborado con leche de vaca, azúcar y vainilla. Un sabor clásico que nunca pasa de moda.",
+                "products.2.name": "Cajeta envinada",
+                "products.2.description": "Nuestro caramelo tradicional con un toque de brandy para un sabor exquisito y sofisticado.",
+                
+                // Wholesale
+                "wholesale.title": "Lleva Hacienda Real a Tu Tienda",
+                "wholesale.description": "Nos enorgullece colaborar con tiendas y distribuidores que valoran la calidad, autenticidad y herencia. Contáctanos para oportunidades de mayoreo.",
+                "wholesale.description2": "We're proud to partner with select retailers and distributors who value quality, authenticity, and heritage. Contact us for wholesale opportunities.",
+                "wholesale.contactBtn": "Contáctanos",
+                "wholesale.downloadBtn": "Presentación de Marca",
+                
+                // Production
+                "production.title": "Nuestro Proceso Artesanal",
+                "production.1.title": "Selección de Leche",
+                "production.1.description": "Utilizamos exclusivamente leche de vaca fresca de la más alta calidad, proveniente de ganaderías locales que comparten nuestro compromiso con la excelencia.",
+                "production.2.title": "Pasteurización",
+                "production.2.description": "La leche pasa por un cuidadoso proceso de pasteurización para garantizar su pureza e inocuidad manteniendo intactas sus propiedades nutricionales.",
+                "production.3.title": "Cocción Tradicional",
+                "production.3.description": "Mezclamos la leche con azúcar y otros ingredientes naturales, cocinando lentamente en grandes ollas de cobre para lograr ese sabor y textura característicos.",
+                "production.4.title": "Control de Calidad",
+                "production.4.description": "Cada lote es probado en consistencia, sabor y textura para cumplir con nuestros altos estándares antes del envasado.",
+                "production.5.title": "Envasado Artesanal",
+                "production.5.description": "Cada frasco es llenado y etiquetado cuidadosamente a mano, manteniendo el carácter artesanal de nuestro producto.",
+                
+                // Moments
+                "moments.title": "Momentos con Cajeta",
+                "moments.1.title": "Desayunos Deliciosos",
+                "moments.1.description": "Comienza tu día con la dulce tradición de nuestra cajeta en hotcakes, panqueques o frutas",
+                "moments.2.title": "Postres Exquisitos",
+                "moments.2.description": "Eleva tus postres con el sabor único de nuestra cajeta artesanal",
+                "moments.3.title": "Bolillo con cajeta",
+                "moments.3.description": "Disfruta de un tradicional bolillo con cajeta de san juan de los lagos",
+                
+                // About
+                "about.title": "Nuestra Herencia",
+                "about.1": "En Hacienda Real, nuestra familia ha elaborado con pasión el caramelo mexicano tradicional por generaciones. Usando técnicas ancestrales transmitidas a través de tres generaciones, creamos nuestra rica y auténtica cajeta con leche de vaca, libre de conservadores, para un sabor que se mantiene fiel a sus raíces.",
+                "about.2": "Lo que comenzó como una pequeña receta familiar se ha convertido en una marca querida mientras mantiene la misma calidad artesanal y atención al detalle que hizo especial a nuestra cajeta desde el principio.",
+                "about.signature": "La Familia Hacienda Real",
+                
+                // Reviews
+                "reviews.title": "Opiniones de Clientes",
+                "reviews.1": "\"La mejor cajeta que he probado, el sabor es simplemente excepcional. ¡100% recomendada!\"",
+                "reviews.2": "\"Me encanta la textura cremosa y el equilibrio perfecto de dulzor. Se ha convertido en un básico en mi despensa.\"",
+                "reviews.3": "\"Los detalles artesanales marcan la diferencia. Compro mensualmente para mis nietos y siempre piden más.\"",
+                
+                // Contact
+                "contact.title": "Contáctanos",
+                "contact.addressLabel": "Dirección:",
+                "contact.address": "Usa y México",
+                "contact.phoneLabel": "Teléfono:",
+                "contact.emailLabel": "Correo:",
+                "contact.hoursLabel": "Horario:",
+                "contact.hours": "Lunes a Sábado de 9:00 am a 7:00 pm",
+                "contact.formTitle": "Envíanos un Mensaje",
+                "contact.formName": "Nombre:",
+                "contact.formEmail": "Correo:",
+                "contact.formPhone": "Teléfono:",
+                "contact.formMessage": "Mensaje:",
+                "contact.formButton": "Enviar Mensaje",
+                
+                // Footer
+                "footer.home": "Inicio",
+                "footer.products": "Productos",
+                "footer.production": "Producción",
+                "footer.about": "Nosotros",
+                "footer.contact": "Contacto",
+                "footer.terms": "Términos y Condiciones",
+                "footer.privacy": "Política de Privacidad",
+                "footer.copyright": "© 2025 Cajeta Hacienda Real. Todos los derechos reservados"
+            },
+            
+            en: {
+                // General
+                "companyName": "Hacienda Real Cajeta",
+                
+                // Navigation
+                "nav.home": "Home",
+                "nav.products": "Products",
+                "nav.production": "Production",
+                "nav.about": "About Us",
+                "nav.contact": "Contact",
+                
+                // Hero
+                "hero.title": "The Finest Handmade Cajeta",
+                "hero.subtitle": "Crafted with traditional recipes passed down through generations. Experience the authentic taste of Mexico's sweet tradition.",
+                "hero.button": "View Products",
+                
+                // Products
+                "products.title": "Our Premium Products",
+                "products.addToCart": "Add to Cart",
+                "products.badge": "Best Seller",
+                "products.price": "USD",
+                "products.1.name": "Traditional Cajeta",
+                "products.1.description": "Made with cow's milk, sugar, and vanilla. A classic flavor that never goes out of style.",
+                "products.2.name": "Spiked Cajeta",
+                "products.2.description": "Our traditional caramel with a touch of brandy for an exquisite and sophisticated flavor.",
+                
+                // Wholesale
+                "wholesale.title": "Bring Hacienda Real to Your Store",
+                "wholesale.description": "We're proud to partner with select retailers and distributors who value quality, authenticity, and heritage. Contact us for wholesale opportunities.",
+                "wholesale.description2": "Nos enorgullece colaborar con tiendas y distribuidores que valoran la calidad, autenticidad y herencia. Contáctanos para oportunidades de mayoreo.",
+                "wholesale.contactBtn": "Contact Us",
+                "wholesale.downloadBtn": "Brand Presentation",
+                
+                // Production
+                "production.title": "Our Artisanal Process",
+                "production.1.title": "Milk Selection",
+                "production.1.description": "We use exclusively fresh cow's milk of the highest quality, sourced from local dairies that share our commitment to excellence.",
+                "production.2.title": "Pasteurization",
+                "production.2.description": "The milk undergoes careful pasteurization to ensure its purity and safety while maintaining its nutritional properties intact.",
+                "production.3.title": "Traditional Cooking",
+                "production.3.description": "We mix the milk with sugar and other natural ingredients, slowly cooking in large copper pots to achieve that characteristic flavor and texture.",
+                "production.4.title": "Quality Control",
+                "production.4.description": "Every batch is tested for consistency, flavor, and texture to meet our high standards before packaging.",
+                "production.5.title": "Artisanal Packaging",
+                "production.5.description": "Each jar is carefully filled and labeled by hand, maintaining the artisanal character of our product.",
+                
+                // Moments
+                "moments.title": "Cajeta Moments",
+                "moments.1.title": "Delicious Breakfasts",
+                "moments.1.description": "Start your day with the sweet tradition of our caramel on pancakes, hotcakes or fruits",
+                "moments.2.title": "Exquisite Desserts",
+                "moments.2.description": "Elevate your desserts with the unique flavor of our artisanal caramel",
+                "moments.3.title": "Bolillo with cajeta",
+                "moments.3.description": "Enjoy a traditional bolillo with cajeta from San Juan de los Lagos",
+                
+                // About
+                "about.title": "Our Heritage",
+                "about.1": "At Hacienda Real, our family has passionately crafted traditional Mexican caramel for generations. Using time-honored techniques passed down through three generations, we create our rich, authentic caramel with cow's milk, free from preservatives, for a flavor that stays true to its roots.",
+                "about.2": "What began as a small family recipe has grown into a beloved brand while maintaining the same artisanal quality and attention to detail that made our caramel special from the beginning.",
+                "about.signature": "The Hacienda Real Family",
+                
+                // Reviews
+                "reviews.title": "Customer Reviews",
+                "reviews.1": "\"The best cajeta I have ever tasted, the flavor is simply exceptional. 100% recommended!\"",
+                "reviews.2": "\"I love the creamy texture and perfect balance of sweetness. It's become a staple in my pantry.\"",
+                "reviews.3": "\"The artisanal details make all the difference. I buy monthly for my grandchildren and they always ask for more.\"",
+                
+                // Contact
+                "contact.title": "Contact Us",
+                "contact.addressLabel": "Address:",
+                "contact.address": "Usa y México",
+                "contact.phoneLabel": "Phone:",
+                "contact.emailLabel": "Email:",
+                "contact.hoursLabel": "Hours:",
+                "contact.hours": "Monday to Saturday from 9:00 am to 7:00 pm",
+                "contact.formTitle": "Send Us a Message",
+                "contact.formName": "Name:",
+                "contact.formEmail": "Email:",
+                "contact.formPhone": "Phone:",
+                "contact.formMessage": "Message:",
+                "contact.formButton": "Send Message",
+                
+                // Footer
+                "footer.home": "Home",
+                "footer.products": "Products",
+                "footer.production": "Production",
+                "footer.about": "About Us",
+                "footer.contact": "Contact",
+                "footer.terms": "Terms & Conditions",
+                "footer.privacy": "Privacy Policy",
+                "footer.copyright": "© 2025 Hacienda Real Caramel. All rights reserved"
+            }
+        };
+
+        function changeLanguage(language) {
+            // Update all elements with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[language] && translations[language][key]) {
+                    element.textContent = translations[language][key];
+                    
+                    // For buttons that change text
+                    if (element.tagName === 'BUTTON' && element.hasAttribute('data-i18n')) {
+                        element.setAttribute('data-i18n-value', translations[language][key]);
+                    }
+                }
+            });
+
+            // Update HTML lang attribute
+            document.documentElement.lang = language;
+            
+            // Update active language button
+            document.querySelectorAll('.language-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`.language-btn[onclick="changeLanguage('${language}')"]`).classList.add('active');
+            
+            // Save preference to localStorage
+            localStorage.setItem('preferredLanguage', language);
+        }
+
+        // Initialize language
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLanguage = localStorage.getItem('preferredLanguage') || 'es';
+            changeLanguage(savedLanguage);
+        });
+
+        // Form Submission Handler
+        document.querySelector('.contact-form form').addEventListener('submit', function(e) {
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            
+            // Change button text while sending
+            submitBtn.textContent = document.documentElement.lang === 'es' ? 'Enviando...' : 'Sending...';
+            submitBtn.disabled = true;
+            
+            // Restore button after 5 seconds (in case submission fails)
+            setTimeout(() => {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }, 5000);
+        });
+        
+        // Add animation to elements when they come into view
+        const animateOnScroll = function() {
+            const elements = document.querySelectorAll('.product-card, .production-step, .moment-card, .review-card');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        };
+        
+        // Set initial state for animated elements
+        document.querySelectorAll('.product-card, .production-step, .moment-card, .review-card').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(20px)';
+            element.style.transition = 'all 0.5s ease';
+        });
+        
+        window.addEventListener('scroll', animateOnScroll);
+        animateOnScroll(); // Run once on load
+    </script>
+</body>
+</html>
